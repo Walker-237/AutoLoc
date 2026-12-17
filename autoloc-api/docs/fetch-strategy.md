@@ -19,6 +19,13 @@ All associations use `FetchType.LAZY`. `@ManyToOne` and `@OneToOne` are EAGER by
 - `Contract.addPayment()` / `removePayment()` keep both sides of the relationship in sync.
 
 ## LAZY vs EAGER on Contract -> Payment
-<!-- Fill in with your own observations after testing -->
-- With LAZY, loading a contract runs one `select` on `contrat`. Payments are loaded only when `getPayments()` is called.
-- With EAGER, payments are loaded together with the contract on every read.
+Observed with `ContractPaymentFetchTest` (a contract with two payments, reloaded with `em.find`), SQL read from the console.
+
+| | `em.find(Contract)` | `getPayments().size()` |
+|---|---|---|
+| LAZY | one `select` on `contrat` only | a second `select` on `paiement` where `contract_id_contrat=?` |
+| EAGER | one `select` on `contrat` with a `left join paiement` | no new query, payments are already loaded |
+
+- With LAZY, reading a contract is cheap and the payments are only queried when the list is used. The cost is that the list must be read inside an open transaction, otherwise Hibernate throws `LazyInitializationException`.
+- With EAGER, every read of a contract also loads all its payments, even when only the contract fields are needed. This becomes costly as the number of payments grows, and the `left join` repeats the contract columns on every payment row.
+- LAZY is kept for `Contract -> Payment`. When the payments are needed outside a transaction, an explicit fetch query or a DTO should be used.
