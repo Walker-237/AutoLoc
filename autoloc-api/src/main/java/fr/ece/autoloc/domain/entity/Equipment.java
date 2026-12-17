@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Setter
 @Getter
@@ -20,4 +23,7 @@ public class Equipment {
 
     @Column(name = "libelle", unique = true, nullable = false, length = 50)
     private String label;
+
+    @ManyToMany(mappedBy = "equipments", fetch = FetchType.LAZY)
+    private Set<Vehicle> vehicles = new HashSet<>();
 }

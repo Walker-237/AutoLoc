@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Setter
 @Getter
@@ -29,4 +32,10 @@ public class Agency {
 
     @Column(name = "telephone", unique = true, nullable = false, length = 50)
     private String phone;
+
+    @OneToMany(mappedBy = "agency", fetch = FetchType.LAZY)
+    private List<Vehicle> vehicles = new ArrayList<>();
+
+    @OneToMany(mappedBy = "agency", fetch = FetchType.LAZY)
+    private List<Employee> employees = new ArrayList<>();
 }

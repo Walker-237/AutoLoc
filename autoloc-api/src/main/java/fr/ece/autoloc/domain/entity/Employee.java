@@ -27,4 +27,8 @@ public class Employee {
     @Column(name = "role", nullable = false, length = 50)
     @Enumerated(EnumType.STRING)
     private EmployeeRole role;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idAgence")
+    private Agency agency;
 }

@@ -28,4 +28,8 @@ public class Maintenance {
 
     @Column(name = "description", nullable = false, length = 300)
     private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idVehicule", nullable = false)
+    private Vehicle vehicle;
 }

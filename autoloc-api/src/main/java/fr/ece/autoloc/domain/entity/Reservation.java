@@ -29,4 +29,15 @@ public class Reservation {
     @Column(name = "statut", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private ReservationStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idclient", nullable = false)
+    private Client client;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idVehicule", nullable = false)
+    private Vehicle vehicle;
+
+    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Contract contract;
 }

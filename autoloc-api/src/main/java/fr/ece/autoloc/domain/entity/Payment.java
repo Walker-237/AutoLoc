@@ -30,4 +30,7 @@ public class Payment {
     @Enumerated(EnumType.STRING)
     @Column(name = "modePaiement", nullable = false, length = 20)
     private PaymentMode paymentMode;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Contract contract;
 }

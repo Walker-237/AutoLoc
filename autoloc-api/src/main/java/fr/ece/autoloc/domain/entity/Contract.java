@@ -8,6 +8,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Setter
@@ -29,4 +31,21 @@ public class Contract {
 
     @Column(name = "valide", nullable = false)
     private boolean valid;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idReservation", unique = true)
+    private Reservation reservation;
+
+    @OneToMany(mappedBy = "contract", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Payment> payments = new ArrayList<>();
+
+    public void addPayment(Payment payment) {
+        payments.add(payment);
+        payment.setContract(this);
+    }
+
+    public void removePayment(Payment payment) {
+        payments.remove(payment);
+        payment.setContract(null);
+    }
 }
