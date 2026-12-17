@@ -18,5 +18,12 @@
 ## Security
 The two actuator endpoints are permitted in `SecurityConfig` before the `/api/**` rules, otherwise Prometheus gets 401.
 
+## What I observed
+- Prometheus Targets shows `autoloc-api` as UP, scraped every 5 seconds.
+- With no traffic, the HTTP request rate stays at about 0.2 req/s. This is Prometheus itself: one scrape of `/actuator/prometheus` every 5 seconds is 1 request per 5 seconds.
+- After running the Postman collection several times, the request rate rises to about 1 req/s, so real traffic is visible on the dashboard.
+- JVM memory, CPU usage and live threads (26) are shown as expected.
+- The dashboard is saved as `docs/grafana-dashboard.json` and can be imported into Grafana.
+
 ## Issue resolved
 <!-- Describe one real problem you hit and how you fixed it -->
