@@ -26,4 +26,6 @@ The two actuator endpoints are permitted in `SecurityConfig` before the `/api/**
 - The dashboard is saved as `docs/grafana-dashboard.json` and can be imported into Grafana.
 
 ## Issue resolved
-<!-- Describe one real problem you hit and how you fixed it -->
+When I first opened the dashboard, the HTTP request rate panel showed a flat line at about 0.2 req/s even though I was not sending any requests, and I could not see the effect of my own Postman calls. I first thought the panel was not working. The Prometheus target was UP and the other panels (memory, CPU, threads) had data, so the setup itself was fine. The explanation is that the query counts every request the application receives, and Prometheus calls `/actuator/prometheus` itself every 5 seconds (`scrape_interval: 5s`). One request every 5 seconds is exactly 0.2 requests per second. I fixed my test by running the Postman collection several times in a row and waiting for the next scrape: the rate then went up to about 1 req/s, which showed that real traffic was being measured.
+
+A second small problem was that my first dashboard was empty. The JSON of the dashboard I had created contained no panels, so I imported `docs/grafana-dashboard.json` instead, which has the four panels.
